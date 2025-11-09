@@ -473,7 +473,7 @@ MultiStepFormAuthProps) {
 
                   <Button
                     type="submit"
-                    variant={'indigo'}
+                    // variant={'indigo'}
                     disabled={
                       isPending || (step === 1 && otpValue.length !== 6)
                     }

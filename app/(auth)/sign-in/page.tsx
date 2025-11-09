@@ -8,7 +8,7 @@ import Link from 'next/link'
 import { cn } from '@/lib/utils'
 import { buttonVariants } from '@/components/ui/button'
 import Image from 'next/image'
-import heroImage from '../../../public/images/hero-image.webp'
+// import heroImage from '../../../public/images/hero-image.webp'
 
 export const dynamic = 'force-dynamic'
 
@@ -23,7 +23,7 @@ const page = async () => {
       aria-label="sign-in"
       className="relative w-full h-full min-h-screen"
     >
-      <Image fill src={heroImage} alt="Store Logo" className="  object-cover" />
+      {/* <Image fill src={heroImage} alt="Store Logo" className="  object-cover" /> */}
       <div className="absolute inset-0 bg-background/5 backdrop-blur-xs" />
       <Link
         href={'/'}
