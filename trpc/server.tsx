@@ -21,3 +21,20 @@ export const caller = appRouter.createCaller(createTRPCContext)
 //   }),
 //   queryClient: getQueryClient,
 // })
+
+// ------------
+//Using TRPC in server-side
+// import { caller } from '@/trpc/server'
+
+// export default async function Home() {
+//   const users = await caller.getUsers()
+//   console.log(JSON.stringify({ users }))
+
+//Using TRPC in client side
+
+// 'use client'
+// import { useTRPC } from '@/trpc/client'
+// import { useQuery } from '@tanstack/react-query'
+// const trpc = useTRPC()
+// const { data: users } = useQuery(trpc.getUsers.queryOptions())
+// console.log(JSON.stringify({ users }))
