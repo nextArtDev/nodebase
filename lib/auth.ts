@@ -4,10 +4,11 @@ import { prismaAdapter } from 'better-auth/adapters/prisma'
 // If your Prisma file is located elsewhere, you can change the path
 // import { PrismaClient } from './generated/prisma'
 import { admin, phoneNumber } from 'better-auth/plugins'
-import prisma from './prisma'
+
 import { nextCookies } from 'better-auth/next-js'
 import { headers } from 'next/headers'
 import { cache } from 'react'
+import { prisma } from './prisma'
 // import { headers } from 'next/headers'
 
 export const auth = betterAuth({
