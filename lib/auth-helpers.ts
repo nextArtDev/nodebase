@@ -1,9 +1,10 @@
 'use server'
 
 import { auth } from '@/lib/auth'
-import prisma from '@/lib/prisma'
+
 import { headers } from 'next/headers'
 import { betterFetch } from '@better-fetch/fetch'
+import { prisma } from './prisma'
 
 export async function getCurrentUser() {
   // console.log('Session')

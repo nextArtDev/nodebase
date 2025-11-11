@@ -304,7 +304,7 @@ MultiStepFormAuthProps) {
   return (
     <div
       className={cn(
-        'mx-auto w-full max-w-md rounded-none border  p-6 shadow-lg bg-card/5 backdrop-blur-2xl text-white ',
+        'mx-auto w-full max-w-md rounded-none border  p-6 shadow-lg bg-card/5 backdrop-blur',
         className
       )}
       dir="rtl"
@@ -321,7 +321,7 @@ MultiStepFormAuthProps) {
                     className={cn(
                       'flex h-10 w-10 border-indigo-600 items-center justify-center rounded-full border-2 text-xs font-bold transition-colors mb-2',
                       i < step
-                        ? 'border-indigo-600 bg-indigo-600 text-muted dark:text-white/80'
+                        ? 'border-indigo-600 bg-indigo-600 text-muted '
                         : i === step
                         ? 'border-indigo-600 bg-indigo-600 text-primary-foreground'
                         : 'border-muted bg-muted text-muted-foreground'
@@ -333,7 +333,7 @@ MultiStepFormAuthProps) {
                       <Icon className="h-5 w-5" />
                     )}
                   </div>
-                  <span className="mt-2 hidden text-xs font-medium text-muted dark:text-white/80 sm:block">
+                  <span className="mt-2 hidden text-xs font-medium text-muted ' sm:block">
                     {s.title}
                   </span>
                 </div>
@@ -344,10 +344,10 @@ MultiStepFormAuthProps) {
           <div dir="rtl" className="mb-8">
             <Progress value={progress} className="h-2  " />
             <div className="my-2 flex justify-between">
-              <span className="text-xs font-medium  dark:text-white/70">
+              <span className="text-xs font-medium  '">
                 {step + 1}/{steps.length}
               </span>
-              {/* <span className="text-sm font-medium text-muted dark:text-white/80">
+              {/* <span className="text-sm font-medium text-muted '">
                 {Math.round(progress)}%
               </span> */}
             </div>
@@ -365,11 +365,11 @@ MultiStepFormAuthProps) {
             >
               <div className="mb-6 text-center">
                 <h2 className="text-xl font-bold  ">{currentStep.title}</h2>
-                <p className="text-sm text-muted dark:text-white/80">
+                <p className="text-sm text-muted '">
                   {currentStep.description}
                 </p>
                 {step === 1 && phoneNumber && (
-                  <p className="mt-2 text-sm text-indigo-900 dark:text-indigo-200">
+                  <p className="mt-2 text-sm text-primary dark:text-primary">
                     کد تایید به شماره {phoneNumber} ارسال شد.
                   </p>
                 )}
@@ -435,7 +435,7 @@ MultiStepFormAuthProps) {
                     {/* <p>مدت اعتبار کد 3 دقیقه می‌باشد.</p> */}
                     {countdown > 0 ? (
                       <div
-                        className="flex items-center justify-center gap-1 text-lg font-mono text-indigo-300"
+                        className="flex items-center justify-center gap-1 text-lg font-mono text-primary"
                         dir="ltr"
                       >
                         <SlidingNumber value={minutes} padStart />
@@ -448,7 +448,7 @@ MultiStepFormAuthProps) {
                         variant="link"
                         onClick={handleResendOtp}
                         disabled={isPending}
-                        className="text-sm text-white/80"
+                        className="tex'"
                       >
                         ارسال مجدد کد تایید
                       </Button>
@@ -517,7 +517,7 @@ MultiStepFormAuthProps) {
             <CheckCircle2 className="h-8 w-8 text-green-600" />
           </div>
           <h2 className="mb-2 text-2xl font-bold">تایید موفقیت‌آمیز!</h2>
-          <p className="mb-6 text-muted dark:text-white/80">
+          <p className="mb-6 text-muted '">
             شماره موبایل شما با موفقیت تایید شد.
           </p>
         </motion.div>
