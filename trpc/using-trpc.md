@@ -27,10 +27,6 @@ console.log(JSON.stringify({ users }))
 
 ```ts
 
-
-
-
-
 import {getQueryClient} from '@/trpc/server'
 import {ClientComponent} from './clientComponent'
 import {dehydrate,HydrationBoundary} from '@tanstack/react-query'

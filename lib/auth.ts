@@ -6,7 +6,7 @@ import { prismaAdapter } from 'better-auth/adapters/prisma'
 import { admin, phoneNumber } from 'better-auth/plugins'
 
 import { nextCookies } from 'better-auth/next-js'
-import { headers } from 'next/headers'
+// import { headers } from 'next/headers'
 import { cache } from 'react'
 import { prisma } from './prisma'
 // import { headers } from 'next/headers'
