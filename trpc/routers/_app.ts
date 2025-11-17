@@ -34,7 +34,17 @@ export const appRouter = createTRPCRouter({
         },
       ],
     })
+    console.log(response.choices[0].message.content)
     return response.choices[0].message.content
+  }),
+  geminiAi: protectedProcedure.mutation(async () => {
+    const { text } = await generateText({
+      model: google('gemini-2.5-flash'),
+      prompt: 'hi.',
+    })
+
+    console.log(text)
+    return text
   }),
   getUsers: baseProcedure.query(() => {
     return prisma.user.findMany()

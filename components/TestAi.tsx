@@ -9,7 +9,7 @@ type Props = {}
 
 const TestAi = (props: Props) => {
   const trpc = useTRPC()
-  const testai = useMutation(trpc.testai.mutationOptions())
+  const testai = useMutation(trpc.geminiAi.mutationOptions())
   return (
     <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
       <Button disabled={testai.isPending} onClick={() => testai.mutate()}>
