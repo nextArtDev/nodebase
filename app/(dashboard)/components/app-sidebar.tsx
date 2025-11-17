@@ -131,7 +131,7 @@ export const AppSidebar = () => {
                 authClient.signOut({
                   fetchOptions: {
                     onSuccess: () => {
-                      router.push('/login')
+                      router.push('/sign-in')
                     },
                   },
                 })

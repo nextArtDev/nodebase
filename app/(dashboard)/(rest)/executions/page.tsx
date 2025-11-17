@@ -1,9 +1,13 @@
-import React from 'react'
+import { requireAuth } from '@/lib/auth-utils'
 
-type Props = {}
-
-const page = (props: Props) => {
-  return <div>Executions</div>
+type Props = {
+  // searchParams: Promise<SearchParams>
+  searchParams: unknown
 }
 
-export default page
+const Page = async ({ searchParams }: Props) => {
+  await requireAuth()
+  return <>Page</>
+}
+
+export default Page
