@@ -6,6 +6,7 @@ import { generateText } from 'ai'
 import OpenAI from 'openai'
 import { createOpenAI } from '@ai-sdk/openai'
 import { createAnthropic } from '@ai-sdk/anthropic'
+import { TRPCError } from '@trpc/server'
 export const appRouter = createTRPCRouter({
   //   hello: baseProcedure
   //     .input(
@@ -39,12 +40,12 @@ export const appRouter = createTRPCRouter({
     return response.choices[0].message.content
   }),
   geminiAi: protectedProcedure.mutation(async () => {
+    // throw new TRPCError({ code: 'BAD_REQUEST', message: 'Sth went wrong' })
     const { text } = await generateText({
       model: google('gemini-2.5-flash'),
       system: 'You are a helpful assistant',
       prompt: 'whats 2+5?',
     })
-
     console.log(text)
     return text
   }),
