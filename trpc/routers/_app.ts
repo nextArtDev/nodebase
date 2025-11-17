@@ -4,7 +4,8 @@ import { prisma } from '@/lib/prisma'
 import { google } from '@ai-sdk/google'
 import { generateText } from 'ai'
 import OpenAI from 'openai'
-
+import { createOpenAI } from '@ai-sdk/openai'
+import { createAnthropic } from '@ai-sdk/anthropic'
 export const appRouter = createTRPCRouter({
   //   hello: baseProcedure
   //     .input(
@@ -40,7 +41,38 @@ export const appRouter = createTRPCRouter({
   geminiAi: protectedProcedure.mutation(async () => {
     const { text } = await generateText({
       model: google('gemini-2.5-flash'),
-      prompt: 'hi.',
+      system: 'You are a helpful assistant',
+      prompt: 'whats 2+5?',
+    })
+
+    console.log(text)
+    return text
+  }),
+  openAi: protectedProcedure.mutation(async () => {
+    const openai = createOpenAI({
+      // custom settings, e.g.
+      headers: {
+        'header-name': 'header-value',
+      },
+    })
+
+    const { text } = await generateText({
+      model: openai('gpt-3.5-turbo'),
+      system: 'You are a helpful assistant',
+      prompt: 'whats 2+5?',
+    })
+
+    console.log(text)
+    return text
+  }),
+  anthropicAi: protectedProcedure.mutation(async () => {
+    const anthropic = createAnthropic({
+      // custom settings
+    })
+    const { text } = await generateText({
+      model: anthropic('claude-3-haiku-20240307'),
+      system: 'You are a helpful assistant',
+      prompt: 'whats 2+5?',
     })
 
     console.log(text)
