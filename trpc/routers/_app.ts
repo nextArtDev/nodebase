@@ -7,6 +7,7 @@ import OpenAI from 'openai'
 import { createOpenAI } from '@ai-sdk/openai'
 import { createAnthropic } from '@ai-sdk/anthropic'
 import { TRPCError } from '@trpc/server'
+import { workflowsRouter } from '@/app/features/workflows/server/routers'
 export const appRouter = createTRPCRouter({
   //   hello: baseProcedure
   //     .input(
@@ -85,6 +86,7 @@ export const appRouter = createTRPCRouter({
   getWorkflows: protectedProcedure.query(() => {
     return prisma.workflow.findMany()
   }),
+  workflows: workflowsRouter,
   // createWorkflow: protectedProcedure.mutation(() => {
   //   return prisma.workflow.create({
   //     data: {
