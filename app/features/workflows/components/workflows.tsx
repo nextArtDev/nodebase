@@ -26,18 +26,19 @@ import { useRouter } from 'next/navigation'
 import { WorkflowIcon } from 'lucide-react'
 import { useUpgradeModal } from '../hooks/use-upgrade-modal'
 import { useWorkflowsParams } from '../hooks/use-workflows-params'
+import { useEntitySearch } from '@/hooks/use-entity-search'
 
 export const WorkflowsSearch = () => {
   const [params, setParams] = useWorkflowsParams()
-  // const { searchValue, onSearchChange } = useEntitySearch({
-  //   params,
-  //   setParams,
-  // })
+  const { searchValue, onSearchChange } = useEntitySearch({
+    params,
+    setParams,
+  })
 
   return (
     <EntitySearch
-      // value={searchValue}
-      // onChange={onSearchChange}
+      value={searchValue}
+      onChange={onSearchChange}
       placeholder="Search workflows"
     />
   )
@@ -152,11 +153,12 @@ export const WorkflowsEmpty = () => {
   )
 }
 
-export const WorkflowItem = ({ data }: { data: Workflow }) => {
-  const removeWorkflow = useRemoveWorkflow()
+// export const WorkflowItem = ({ data }: { data: Workflow }) => {
+export const WorkflowItem = ({ data }: { data: any }) => {
+  // const removeWorkflow = useRemoveWorkflow()
 
   const handleRemove = () => {
-    removeWorkflow.mutate({ id: data.id })
+    // removeWorkflow.mutate({ id: data.id })
   }
 
   return (
@@ -176,7 +178,7 @@ export const WorkflowItem = ({ data }: { data: Workflow }) => {
         </div>
       }
       onRemove={handleRemove}
-      isRemoving={removeWorkflow.isPending}
+      // isRemoving={removeWorkflow.isPending}
     />
   )
 }
