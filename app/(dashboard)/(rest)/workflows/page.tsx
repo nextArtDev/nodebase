@@ -1,4 +1,5 @@
 import {
+  WorkflowsContainer,
   WorkflowsError,
   WorkflowsList,
   WorkflowsLoading,
@@ -19,13 +20,15 @@ const Page = async ({ searchParams }: Props) => {
   const params = await workflowsParamsLoader(searchParams)
   prefetchWorkflows(params)
   return (
-    <HydrateClient>
-      <ErrorBoundary fallback={<WorkflowsError />}>
-        <Suspense fallback={<WorkflowsLoading />}>
-          <WorkflowsList />
-        </Suspense>
-      </ErrorBoundary>
-    </HydrateClient>
+    <WorkflowsContainer>
+      <HydrateClient>
+        <ErrorBoundary fallback={<WorkflowsError />}>
+          <Suspense fallback={<WorkflowsLoading />}>
+            <WorkflowsList />
+          </Suspense>
+        </ErrorBoundary>
+      </HydrateClient>
+    </WorkflowsContainer>
   )
 }
 
