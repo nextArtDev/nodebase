@@ -14,19 +14,15 @@ import {
 } from '@/components/entity-components'
 import {
   useCreateWorkflow,
-  // useCreateWorkflow,
   // useRemoveWorkflow,
   useSuspenseWorkflows,
 } from '../hooks/use-workflows'
 import { useRouter } from 'next/navigation'
-// import { useWorkflowsParams } from '../hooks/use-workflows-params'
-
-// import { useEntitySearch } from '@/hooks/use-entity-search'
-// import type { Workflow } from '@/generated/prisma'
 import { WorkflowIcon } from 'lucide-react'
 import { useUpgradeModal } from '../hooks/use-upgrade-modal'
 import { useWorkflowsParams } from '../hooks/use-workflows-params'
 import { useEntitySearch } from '@/hooks/use-entity-search'
+import { Workflow } from '@/lib/generated/prisma/client'
 
 export const WorkflowsSearch = () => {
   const [params, setParams] = useWorkflowsParams()
@@ -153,8 +149,7 @@ export const WorkflowsEmpty = () => {
   )
 }
 
-// export const WorkflowItem = ({ data }: { data: Workflow }) => {
-export const WorkflowItem = ({ data }: { data: any }) => {
+export const WorkflowItem = ({ data }: { data: Workflow }) => {
   // const removeWorkflow = useRemoveWorkflow()
 
   const handleRemove = () => {
