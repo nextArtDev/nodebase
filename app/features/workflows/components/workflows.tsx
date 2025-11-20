@@ -14,7 +14,7 @@ import {
 } from '@/components/entity-components'
 import {
   useCreateWorkflow,
-  // useRemoveWorkflow,
+  useRemoveWorkflow,
   useSuspenseWorkflows,
 } from '../hooks/use-workflows'
 import { useRouter } from 'next/navigation'
@@ -150,10 +150,10 @@ export const WorkflowsEmpty = () => {
 }
 
 export const WorkflowItem = ({ data }: { data: Workflow }) => {
-  // const removeWorkflow = useRemoveWorkflow()
+  const removeWorkflow = useRemoveWorkflow()
 
   const handleRemove = () => {
-    // removeWorkflow.mutate({ id: data.id })
+    removeWorkflow.mutate({ id: data.id })
   }
 
   return (
@@ -173,7 +173,7 @@ export const WorkflowItem = ({ data }: { data: Workflow }) => {
         </div>
       }
       onRemove={handleRemove}
-      // isRemoving={removeWorkflow.isPending}
+      isRemoving={removeWorkflow.isPending}
     />
   )
 }
