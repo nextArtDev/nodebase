@@ -17,6 +17,8 @@ import {
   Panel,
 } from '@xyflow/react'
 import { ErrorView, LoadingView } from '@/components/entity-components'
+import { nodeComponents } from '@/config/node-components'
+import { useSuspenseWorkflow } from '../../workflows/hooks/use-workflows'
 
 export const EditorLoading = () => {
   return <LoadingView message="Loading editor..." />
@@ -29,7 +31,7 @@ export const EditorError = () => {
 export const Editor = ({ workflowId }: { workflowId: string }) => {
   const { data: workflow } = useSuspenseWorkflow(workflowId)
 
-  const setEditor = useSetAtom(editorAtom)
+  // const setEditor = useSetAtom(editorAtom)
 
   const [nodes, setNodes] = useState<Node[]>(workflow.nodes)
   const [edges, setEdges] = useState<Edge[]>(workflow.edges)
@@ -59,7 +61,7 @@ export const Editor = ({ workflowId }: { workflowId: string }) => {
         onEdgesChange={onEdgesChange}
         onConnect={onConnect}
         nodeTypes={nodeComponents}
-        onInit={setEditor}
+        // onInit={setEditor}
         fitView
         snapGrid={[10, 10]}
         snapToGrid
@@ -70,9 +72,9 @@ export const Editor = ({ workflowId }: { workflowId: string }) => {
         <Background />
         <Controls />
         <MiniMap />
-        <Panel position="top-right">
+        {/* <Panel position="top-right">
           <AddNodeButton />
-        </Panel>
+        </Panel> */}
       </ReactFlow>
     </div>
   )

@@ -1,14 +1,38 @@
-import React from 'react'
+import {
+  Editor,
+  EditorError,
+  EditorLoading,
+} from '@/app/features/editor/components/editor'
+import { prefetchWorkflow } from '@/app/features/workflows/server/prefetch'
+import { requireAuth } from '@/lib/auth-utils'
+import { HydrateClient } from '@/trpc/server'
+import { Suspense } from 'react'
+import { ErrorBoundary } from 'react-error-boundary'
 
-type Props = {
+interface PageProps {
   params: Promise<{
     workflowId: string
   }>
 }
 
-const page = async ({ params }: Props) => {
+const Page = async ({ params }: PageProps) => {
+  await requireAuth()
+
   const { workflowId } = await params
-  return <div>id: {workflowId}</div>
+  prefetchWorkflow(workflowId)
+
+  return (
+    <HydrateClient>
+      <ErrorBoundary fallback={<EditorError />}>
+        <Suspense fallback={<EditorLoading />}>
+          {/* <EditorHeader workflowId={workflowId} /> */}
+          <main className="flex-1">
+            <Editor workflowId={workflowId} />
+          </main>
+        </Suspense>
+      </ErrorBoundary>
+    </HydrateClient>
+  )
 }
 
-export default page
+export default Page
