@@ -13,28 +13,32 @@ import {
 import { Input } from '@/components/ui/input'
 import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
-import { useSuspenseWorkflow } from '../../workflows/hooks/use-workflows'
+import {
+  useSuspenseWorkflow,
+  useUpdateWorkflowName,
+} from '../../workflows/hooks/use-workflows'
 
 export const EditorSaveButton = ({ workflowId }: { workflowId: string }) => {
-  // const editor = useAtomValue(editorAtom);
-  // const saveWorkflow = useUpdateWorkflow();
+  // const editor = useAtomValue(editorAtom)
+  // const saveWorkflow = useUpdateWorkflow()
 
   const handleSave = () => {
     // if (!editor) {
-    //   return;
+    //   return
     // }
-    // const nodes = editor.getNodes();
-    // const edges = editor.getEdges();
+    // const nodes = editor.getNodes()
+    // const edges = editor.getEdges()
     // saveWorkflow.mutate({
     //   id: workflowId,
     //   nodes,
     //   edges,
-    // });
+    // })
   }
 
   return (
     <div className="ml-auto">
-      <Button size="sm" onClick={handleSave} disabled={saveWorkflow.isPending}>
+      {/* <Button size="sm" onClick={handleSave} disabled={saveWorkflow.isPending}> */}
+      <Button size="sm" onClick={handleSave}>
         <SaveIcon className="size-4" />
         Save
       </Button>
@@ -44,7 +48,7 @@ export const EditorSaveButton = ({ workflowId }: { workflowId: string }) => {
 
 export const EditorNameInput = ({ workflowId }: { workflowId: string }) => {
   const { data: workflow } = useSuspenseWorkflow(workflowId)
-  // const updateWorkflow = useUpdateWorkflowName();
+  const updateWorkflow = useUpdateWorkflowName()
 
   const [isEditing, setIsEditing] = useState(false)
   const [name, setName] = useState(workflow.name)
