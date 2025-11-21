@@ -19,6 +19,7 @@ import {
 import { ErrorView, LoadingView } from '@/components/entity-components'
 import { nodeComponents } from '@/config/node-components'
 import { useSuspenseWorkflow } from '../../workflows/hooks/use-workflows'
+import { AddNodeButton } from './add-node-button'
 
 export const EditorLoading = () => {
   return <LoadingView message="Loading editor..." />
@@ -72,9 +73,9 @@ export const Editor = ({ workflowId }: { workflowId: string }) => {
         <Background />
         <Controls />
         <MiniMap />
-        {/* <Panel position="top-right">
+        <Panel position="top-right">
           <AddNodeButton />
-        </Panel> */}
+        </Panel>
       </ReactFlow>
     </div>
   )
