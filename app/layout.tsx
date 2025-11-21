@@ -4,6 +4,7 @@ import './globals.css'
 import { TRPCReactProvider } from '@/trpc/client'
 import { Toaster } from '@/components/ui/sonner'
 import { NuqsAdapter } from 'nuqs/adapters/next/app'
+import { Provider } from 'jotai'
 
 // const geistSans = Geist({
 //   variable: '--font-geist-sans',
@@ -30,7 +31,7 @@ export default function RootLayout({
       <body className={` antialiased`}>
         <TRPCReactProvider>
           <NuqsAdapter>
-            {children}
+            <Provider>{children}</Provider>
             <Toaster richColors />
           </NuqsAdapter>
         </TRPCReactProvider>

@@ -18,22 +18,26 @@ import {
   useUpdateWorkflow,
   useUpdateWorkflowName,
 } from '../../workflows/hooks/use-workflows'
+import { useAtomValue } from 'jotai'
+import { editorAtom } from '../editor/atoms'
 
 export const EditorSaveButton = ({ workflowId }: { workflowId: string }) => {
-  // const editor = useAtomValue(editorAtom)
+  const editor = useAtomValue(editorAtom)
   const saveWorkflow = useUpdateWorkflow()
 
   const handleSave = () => {
-    // if (!editor) {
-    //   return
-    // }
-    // const nodes = editor.getNodes()
-    // const edges = editor.getEdges()
-    // saveWorkflow.mutate({
-    //   id: workflowId,
-    //   nodes,
-    //   edges,
-    // })
+    if (!editor) {
+      return
+    }
+
+    const nodes = editor.getNodes()
+    const edges = editor.getEdges()
+
+    saveWorkflow.mutate({
+      id: workflowId,
+      nodes,
+      edges,
+    })
   }
 
   return (
