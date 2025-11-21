@@ -15,12 +15,13 @@ import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import {
   useSuspenseWorkflow,
+  useUpdateWorkflow,
   useUpdateWorkflowName,
 } from '../../workflows/hooks/use-workflows'
 
 export const EditorSaveButton = ({ workflowId }: { workflowId: string }) => {
   // const editor = useAtomValue(editorAtom)
-  // const saveWorkflow = useUpdateWorkflow()
+  const saveWorkflow = useUpdateWorkflow()
 
   const handleSave = () => {
     // if (!editor) {
@@ -37,8 +38,7 @@ export const EditorSaveButton = ({ workflowId }: { workflowId: string }) => {
 
   return (
     <div className="ml-auto">
-      {/* <Button size="sm" onClick={handleSave} disabled={saveWorkflow.isPending}> */}
-      <Button size="sm" onClick={handleSave}>
+      <Button size="sm" onClick={handleSave} disabled={saveWorkflow.isPending}>
         <SaveIcon className="size-4" />
         Save
       </Button>
